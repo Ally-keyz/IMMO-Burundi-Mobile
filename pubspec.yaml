@@ -1,0 +1,91 @@
+name: immoburundi
+description: "IMMO BURUNDI — property app for buyers, renters and owners."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State
+  flutter_riverpod: ^2.6.1
+
+  # Auth
+  google_sign_in: ^7.2.0
+
+  # Routing
+  go_router: ^14.6.2
+
+  # Networking
+  dio: ^5.7.0
+
+  # Storage
+  flutter_secure_storage: ^9.2.2
+  shared_preferences: ^2.3.3
+
+  # Images
+  cached_network_image: ^3.4.1
+  flutter_cache_manager: ^3.4.1
+
+  # UX
+  shimmer: ^3.0.0
+  lottie: ^3.1.3
+  connectivity_plus: ^6.1.0
+  image_picker: ^1.1.2
+  # No permission_handler: the app only ever reads the gallery through
+  # image_picker's system photo picker, which asks for nothing up front, so a
+  # permission plugin would be a dependency with no call site.
+  url_launcher: ^6.3.1
+  share_plus: ^10.1.2
+  intl: ^0.20.2
+  json_annotation: ^4.9.0
+  pdf: ^3.11.1
+
+  cupertino_icons: ^1.0.8
+  app_links: ^7.0.0
+  flutter_map: ^8.3.2
+  latlong2: ^0.10.1
+  google_fonts: ^8.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.4
+  build_runner: ^2.4.13
+  json_serializable: ^6.9.0
+  flutter_lints: ^6.0.0
+
+# `pdf` pins `archive <4.1.0`, but `image` 4.10+ calls `ZLibDecoder.decodeLazy`
+# (which needs archive >=4.0.16). Pin `image` to the latest version that still
+# works with `archive 4.0.9` and keeps every other transitive dependency intact.
+dependency_overrides:
+  image: 4.9.2
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/legal/
+    - assets/lottie/
+    - assets/images/
+
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Variable.ttf
+    - family: Roboto Slab
+      fonts:
+        - asset: assets/fonts/RobotoSlab-400.ttf
+        - asset: assets/fonts/RobotoSlab-600.ttf
+          weight: 600
+        - asset: assets/fonts/RobotoSlab-700.ttf
+          weight: 700
+        - asset: assets/fonts/RobotoSlab-900.ttf
+          weight: 900
